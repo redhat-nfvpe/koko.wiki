@@ -13,6 +13,7 @@
 # Config veth for Docker containers
 ./koko -d <container>:<linkname>[:<ipaddr/mask>] \
        -d <container>:<linkname>[:<ipaddr>/<prefixlen>]
+
 <container>: Docker's container identifier (CONTAINER ID or name)
 <linkname>: veth link name
 (optional) <ipaddr>/<prefixlen>: IPv4 address with netmask (e.g. 192.168.1.1/24)
@@ -27,6 +28,7 @@
 # Config veth for netns
 ./koko -n <netns name>:<linkname>[:<ipaddr/mask>] \
        -n <netns name>:<linkname>[:<ipaddr>/<prefixlen>]
+
 <netns name>: netns name that is given by 'ip netns' command
 <linkname>: veth link name
 (optional) <ipaddr>/<prefixlen>: IPv4 address with netmask (e.g. 192.168.1.1/24)
@@ -41,6 +43,7 @@
 # Config veth for Docker containers
 ./koko -d <container>:<linkname>[:<ipaddr/mask>] \
        -n <netns name>:<linkname>[:<ipaddr>/<prefixlen>]
+
 <container>: Docker's container identifier (CONTAINER ID or name)
 <linkname>: veth link name
 <netns name>: netns name that is given by 'ip netns' command
@@ -59,6 +62,7 @@ Following commands must be executed both container hosts to connect between two 
 # Config vxlan for Docker container
 ./koko -d <container>:<linkname>[:<ipaddr/mask>] \
        -x <parent IF>:<remote IP>:<vxlan id>
+
 <container>: Docker's container identifier (CONTAINER ID or name)
 <linkname>: veth link name
 (optional) <ipaddr>/<prefixlen>: IPv4 address with netmask (e.g. 192.168.1.1/24)
@@ -77,6 +81,7 @@ Following commands must be executed both container hosts to connect between two 
 # Config vxlan with IPv4 addr for netns
 ./koko -n <netns name>:<linkname>[:<ipaddr/mask>] \
        -x <parent IF>:<remote IP>:<vxlan id>
+
 <netns name>: netns name that is given by 'ip netns' command
 <linkname>: veth link name
 (optional) <ipaddr>/<prefixlen>: IPv4 address with netmask (e.g. 192.168.1.1/24)
