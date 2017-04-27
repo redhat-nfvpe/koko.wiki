@@ -4,7 +4,7 @@ Initial logo drawn by dougbtv
 
 ![Logo1](https://raw.githubusercontent.com/wiki/redhat-nfvpe/koko/images/logo_candidate/koko_logo1.png)
 
-
+***
 
 Modified logo by s1061123
 
