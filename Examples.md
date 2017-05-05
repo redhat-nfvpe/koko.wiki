@@ -16,7 +16,10 @@
 
 <container>: Docker's container identifier (CONTAINER ID or name)
 <linkname>: veth link name
-(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask, separated with comma (e.g. `192.0.0.1/24`, `2001:DB8::1/64` or `192.0.0.1/24,2001:DB8::1/64`)
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
 ```
 ---
 
@@ -31,7 +34,10 @@
 
 <netns name>: netns name that is given by 'ip netns' command
 <linkname>: veth link name
-(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask, separated with comma (e.g. `192.0.0.1/24`, `2001:DB8::1/64` or `192.0.0.1/24,2001:DB8::1/64`)
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
 ```
 ---
 
@@ -47,7 +53,10 @@
 <container>: Docker's container identifier (CONTAINER ID or name)
 <linkname>: veth link name
 <netns name>: netns name that is given by 'ip netns' command
-(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask, separated with comma (e.g. `192.0.0.1/24`, `2001:DB8::1/64` or `192.0.0.1/24,2001:DB8::1/64`)
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
 ```
 ---
 
@@ -65,7 +74,10 @@ Following commands must be executed both container hosts to connect between two 
 
 <container>: Docker's container identifier (CONTAINER ID or name)
 <linkname>: veth link name
-(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask, separated with comma (e.g. `192.0.0.1/24`, `2001:DB8::1/64` or `192.0.0.1/24,2001:DB8::1/64`)
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
 <parent IF>: Egress IF name for vxlan (e.g. eth0)
 <remote IP>: Unicast destination IP address for endpoint
 <vxlan id>: vxlan id
@@ -84,7 +96,10 @@ Following commands must be executed both container hosts to connect between two 
 
 <netns name>: netns name that is given by 'ip netns' command
 <linkname>: veth link name
-(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask, separated with comma (e.g. `192.0.0.1/24`, `2001:DB8::1/64` or `192.0.0.1/24,2001:DB8::1/64`)
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
 <parent IF>: Egress IF name for vxlan (e.g. eth0)
 <remote IP>: Unicast destination IP address for endpoint
 <vxlan id>: vxlan id
