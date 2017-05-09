@@ -1,4 +1,4 @@
-# Logo candidates
+# Logos
 
 Initial logo drawn by dougbtv
 
