@@ -111,3 +111,70 @@ Following commands must be executed both container hosts to connect between two 
 
 ### Commands
 For each container hosts, execute `koko` with above (Docker<->vxlan and netns<->vxlan)
+
+---
+
+## Across container hosts (with VLAN)
+
+### Docker <-> VLAN
+![docker containers with vlan interface](https://raw.githubusercontent.com/wiki/redhat-nfvpe/koko/images/docker_vlan.png)
+
+### Commands
+This command creates VLAN interface of physical interface then connect to given container.
+```
+# Config vxlan for Docker container
+./koko -d <container>,<linkname>[,<ipaddr>/<prefixlen>] \
+       -V <parent IF>,<vlan id>
+
+<container>: Docker's container identifier (CONTAINER ID or name)
+<linkname>: veth link name
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
+<parent IF>: Egress IF name for vxlan (e.g. eth0)
+<vxlan id>: vlan id
+```
+---
+
+### netns <-> VLAN
+![netns containers with vlan interface](https://raw.githubusercontent.com/wiki/redhat-nfvpe/koko/images/netns_vlan.png)
+
+### Commands
+This command creates VLAN interface of physical interface then connect to given container.
+```
+# Config vxlan with IPv4 addr for netns
+./koko -n <netns name>,<linkname>[,<ipaddr>/<prefixlen>] \
+       -V <parent IF>,<vlan id>
+
+<netns name>: netns name that is given by 'ip netns' command
+<linkname>: veth link name
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
+<parent IF>: Egress IF name for vxlan (e.g. eth0)
+<vlan id>: vxlan id
+```
+---
+
+## Across container hosts (with macvlan)
+
+### Docker <-> macvlan
+
+### Commands
+This command creates macvlan interface of physical interface then connect to given container.
+```
+# Config vxlan for Docker container
+./koko -d <container>,<linkname>[,<ipaddr>/<prefixlen>] \
+       -M <parent IF>,<macvlan mode>
+
+<container>: Docker's container identifier (CONTAINER ID or name)
+<linkname>: veth link name
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
+<parent IF>: Egress IF name for vxlan (e.g. eth0)
+<macvlan mode>: {default|private|vepa|bridge|passthru}
+```
