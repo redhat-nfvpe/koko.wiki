@@ -178,3 +178,56 @@ This command creates macvlan interface of physical interface then connect to giv
 <parent IF>: Egress IF name for vxlan (e.g. eth0)
 <macvlan mode>: {default|private|vepa|bridge|passthru}
 ```
+---
+
+## With mirroring
+
+### Docker <-> Docker (with mirror)
+
+### Commands
+![docker containers with port mirroring](https://raw.githubusercontent.com/wiki/redhat-nfvpe/koko/images/docker_mirror.png)
+This command creates veth3 and veth4 in each container and veth3 monitors veth2's traffic and send it to veth4.
+
+```
+# Config vxlan for Docker container
+./koko -d <container>,<linkname>,mirror:<mirror mode>:<mirror src>[,<ipaddr>/<prefixlen>] \
+       -d <container>,<linkname>[,<ipaddr>/<prefixlen>]
+
+<container>: Docker's container identifier (CONTAINER ID or name)
+<linkname>: veth link name
+<mirror mode>: `ingress`: mirror ingress packets of interface <mirror src>
+                `egress`: mirror egress packets of interface <mirror src>
+	          `both`: mirror ingress and egress packets of interface <mirror src>
+<mirror src>: Interface to be monitored (e.g. `veth2` for the above image)
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
+```
+
+---
+### Docker <-> vxlan (with mirror)
+
+### Commands
+![docker container/vxlan with port mirroring](https://raw.githubusercontent.com/wiki/redhat-nfvpe/koko/images/docker_mirror_vxlan.png)
+This command creates veth3 in each container and veth3 monitors veth2's traffic and send it as vxlan frame to target destination.
+
+```
+# Config vxlan for Docker container
+./koko -d <container>,<linkname>,mirror:<mirror mode>:<mirror src>[,<ipaddr>/<prefixlen>] \
+       -x <parent IF>,<remote IP>,<vxlan id>
+
+<container>: Docker's container identifier (CONTAINER ID or name)
+<linkname>: veth link name
+<mirror mode>: `ingress`: mirror ingress packets of interface <mirror src>
+                `egress`: mirror egress packets of interface <mirror src>
+	          `both`: mirror ingress and egress packets of interface <mirror src>
+<mirror src>: Interface to be monitored 
+(optional) <ipaddr>/<prefixlen>: IPv4/v6 address with netmask,
+                                 separated with comma
+				 (e.g. `192.0.0.1/24`, `2001:DB8::1/64`
+				  or `192.0.0.1/24,2001:DB8::1/64`)
+<parent IF>: Egress IF name for vxlan (e.g. eth0)
+<remote IP>: Unicast destination IP address for endpoint
+<vxlan id>: vxlan id
+```
